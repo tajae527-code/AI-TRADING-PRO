@@ -18,7 +18,7 @@
  <div class="card"><div class="label">DEMO TRADES</div><div class="value" id="count">0</div></div>
  <div class="card"><div class="label">WIN RATE</div><div class="value" id="winrate">—</div></div>
 </div>
-<div class="card section"><h2>Market watch</h2><p class="notice">Illustrative sample prices only. Live market data is not connected, so no real BUY/SELL recommendation is being generated.</p>
+<div class="card section"><h2>Market watch</h2><p class="notice">Live reference prices are loaded from public market-data services. Prices can be delayed or unavailable. This app does not generate verified BUY/SELL signals.</p><p class="notice" id="market-status">Connecting to market feeds…</p>
 <div id="markets">
 <div class="row"><div><div class="symbol">EUR/USD</div><small>Forex</small></div><div class="price">1.0842<br><span class="signal">WAIT · sample</span></div></div>
 <div class="row"><div><div class="symbol">GBP/USD</div><small>Forex</small></div><div class="price">1.2710<br><span class="signal">WAIT · sample</span></div></div>
@@ -39,4 +39,5 @@ function money(n){return '$'+n.toFixed(2)}
 function trade(side){const amount=Number(document.getElementById('size').value);if(amount>balance){alert('Not enough virtual balance.');return}const move=(Math.random()-.52)*amount*.12;const result=side==='BUY'?move:-move;balance+=result;net+=result;trades++;if(result>0)wins++;document.getElementById('balance').textContent=money(balance);const p=document.getElementById('pnl');p.textContent=(net>=0?'+':'')+money(net);p.className='value '+(net>=0?'positive':'negative');document.getElementById('count').textContent=trades;document.getElementById('winrate').textContent=Math.round(wins/trades*100)+'%';const line=document.createElement('div');line.className='row';line.innerHTML='<div><b>'+side+' · '+document.getElementById('asset').value+'</b><br><small>Simulated result · not market-based</small></div><b class="'+(result>=0?'positive':'negative')+'">'+(result>=0?'+':'')+money(result)+'</b>';const h=document.getElementById('history');if(trades===1)h.innerHTML='';h.prepend(line);document.getElementById('estimate').textContent='Observed demo P/L: '+(net>=0?'+':'')+money(net)+' across '+trades+' simulated trades. Random demo outcomes are not predictive and cannot estimate real daily earnings.'}
 function resetDemo(){balance=1000;net=0;trades=0;wins=0;document.getElementById('balance').textContent=money(balance);const p=document.getElementById('pnl');p.textContent=money(0);p.className='value';document.getElementById('count').textContent='0';document.getElementById('winrate').textContent='—';document.getElementById('history').innerHTML='<div class="empty">No demo trades yet.</div>';document.getElementById('estimate').textContent='Not available yet. A credible daily estimate requires connected live data and a backtested strategy. Profit is never guaranteed; losses are possible.'}
 </script>
+<script src="market-data.js"></script>
 </body></html>
