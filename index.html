@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI TRADING PRO</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111c30;--line:#23324b;--muted:#91a2bd;--green:#35d49a;--red:#ff687b;--blue:#6aa8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7ff;font:15px Arial,sans-serif}header{padding:22px max(18px,calc((100% - 1100px)/2));background:#0d1729;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:21px;margin:0;letter-spacing:1px}small,.muted{color:var(--muted)}.badge{border:1px solid #286b59;color:var(--green);border-radius:20px;padding:7px 11px;font-size:12px}main{max-width:1100px;margin:24px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.label{color:var(--muted);font-size:12px}.value{font-size:25px;font-weight:700;margin-top:9px}.positive{color:var(--green)}.negative{color:var(--red)}h2{font-size:17px;margin:0 0 16px}.section{margin-top:18px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.symbol{font-weight:700}.price{text-align:right}.signal{font-size:12px;color:#ffd37b}.controls{display:flex;gap:9px;flex-wrap:wrap}button,select{border:1px solid var(--line);background:#182944;color:white;border-radius:9px;padding:10px 13px;font-weight:700}button{cursor:pointer}button.buy{background:#126548;border-color:#238b68}button.sell{background:#762e3d;border-color:#a74659}button:active{transform:scale(.98)}.notice{line-height:1.5;color:var(--muted);font-size:13px}.history{min-height:55px}.empty{color:var(--muted);padding:10px 0}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}main{margin-top:16px}.value{font-size:22px}}@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
+</style>
+</head>
+<body>
+<header><div><h1>AI TRADING PRO</h1><small>Market monitor · Personal demo workspace</small></div><span class="badge">PAPER TRADING ONLY</span></header>
+<main>
+<div class="grid">
+ <div class="card"><div class="label">VIRTUAL BALANCE</div><div class="value" id="balance">$1,000.00</div></div>
+ <div class="card"><div class="label">TODAY'S DEMO P/L</div><div class="value" id="pnl">$0.00</div></div>
+ <div class="card"><div class="label">DEMO TRADES</div><div class="value" id="count">0</div></div>
+ <div class="card"><div class="label">WIN RATE</div><div class="value" id="winrate">—</div></div>
+</div>
+<div class="card section"><h2>Market watch</h2><p class="notice">Illustrative sample prices only. Live market data is not connected, so no real BUY/SELL recommendation is being generated.</p>
+<div id="markets">
+<div class="row"><div><div class="symbol">EUR/USD</div><small>Forex</small></div><div class="price">1.0842<br><span class="signal">WAIT · sample</span></div></div>
+<div class="row"><div><div class="symbol">GBP/USD</div><small>Forex</small></div><div class="price">1.2710<br><span class="signal">WAIT · sample</span></div></div>
+<div class="row"><div><div class="symbol">BTC/USD</div><small>Crypto</small></div><div class="price">—<br><span class="signal">WAIT · no live feed</span></div></div>
+<div class="row"><div><div class="symbol">ETH/USD</div><small>Crypto</small></div><div class="price">—<br><span class="signal">WAIT · no live feed</span></div></div>
+<div class="row"><div><div class="symbol">DOGE/USD</div><small>Meme coin</small></div><div class="price">—<br><span class="signal">WAIT · no live feed</span></div></div>
+<div class="row"><div><div class="symbol">PEPE/USD</div><small>Meme coin</small></div><div class="price">—<br><span class="signal">WAIT · no live feed</span></div></div>
+</div></div>
+<div class="card section"><h2>Paper trade simulator</h2><p class="notice">Practice only. These controls create a clearly labelled simulated entry; they do not place orders with any broker or exchange.</p>
+<div class="controls"><select id="asset"><option>EUR/USD</option><option>GBP/USD</option><option>BTC/USD</option><option>ETH/USD</option><option>DOGE/USD</option><option>PEPE/USD</option></select><select id="size"><option value="10">$10 position</option><option value="25">$25 position</option><option value="50">$50 position</option></select><button class="buy" onclick="trade('BUY')">Simulate BUY</button><button class="sell" onclick="trade('SELL')">Simulate SELL</button><button onclick="resetDemo()">Reset demo</button></div></div>
+<div class="card section"><h2>Demo trade history</h2><div id="history" class="history"><div class="empty">No demo trades yet.</div></div></div>
+<div class="card section"><h2>Daily potential</h2><p class="notice" id="estimate">Not available yet. A credible daily estimate requires connected live data and a backtested strategy. Profit is never guaranteed; losses are possible.</p></div>
+<p class="notice section">Risk notice: This is a front-end demonstration, not financial advice. It is not connected to live prices, signals, or an execution account. Meme coins can be exceptionally volatile. Do not use it to make real-money trades.</p>
+</main>
+<script>
+let balance=1000,net=0,trades=0,wins=0;
+function money(n){return '$'+n.toFixed(2)}
+function trade(side){const amount=Number(document.getElementById('size').value);if(amount>balance){alert('Not enough virtual balance.');return}const move=(Math.random()-.52)*amount*.12;const result=side==='BUY'?move:-move;balance+=result;net+=result;trades++;if(result>0)wins++;document.getElementById('balance').textContent=money(balance);const p=document.getElementById('pnl');p.textContent=(net>=0?'+':'')+money(net);p.className='value '+(net>=0?'positive':'negative');document.getElementById('count').textContent=trades;document.getElementById('winrate').textContent=Math.round(wins/trades*100)+'%';const line=document.createElement('div');line.className='row';line.innerHTML='<div><b>'+side+' · '+document.getElementById('asset').value+'</b><br><small>Simulated result · not market-based</small></div><b class="'+(result>=0?'positive':'negative')+'">'+(result>=0?'+':'')+money(result)+'</b>';const h=document.getElementById('history');if(trades===1)h.innerHTML='';h.prepend(line);document.getElementById('estimate').textContent='Observed demo P/L: '+(net>=0?'+':'')+money(net)+' across '+trades+' simulated trades. Random demo outcomes are not predictive and cannot estimate real daily earnings.'}
+function resetDemo(){balance=1000;net=0;trades=0;wins=0;document.getElementById('balance').textContent=money(balance);const p=document.getElementById('pnl');p.textContent=money(0);p.className='value';document.getElementById('count').textContent='0';document.getElementById('winrate').textContent='—';document.getElementById('history').innerHTML='<div class="empty">No demo trades yet.</div>';document.getElementById('estimate').textContent='Not available yet. A credible daily estimate requires connected live data and a backtested strategy. Profit is never guaranteed; losses are possible.'}
+</script>
+</body></html>
